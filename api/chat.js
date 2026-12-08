@@ -18,10 +18,11 @@ export default async function handler(req, res) {
       body: JSON.stringify({ model: process.env.OPENAI_MODEL || 'gpt-6.2-astra', instructions, input: messages.map(m => ({ role: m.role, content: m.content })), max_output_tokens: 350 })
     });
     const data = await upstream.json();
-    if (!upstream.ok) return res.status(502).json({ error: 'AI service error' });
+    if (!upstream.ok) { console.error('OpenAI API request failed', { status: upstream.status, code: data?.error?.code || null, type: data?.error?.type || null }); return res.status(502).json({ error: 'AI service error' }); }
     const reply = data.output?.flatMap(x => x.content || []).find(x => x.type === 'output_text')?.text;
     if (!reply) return res.status(502).json({ error: 'No AI reply' });
     return res.status(200).json({ reply });
   } catch { return res.status(502).json({ error: 'AI service unavailable' }); }
 }
+
 
