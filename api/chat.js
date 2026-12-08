@@ -11,7 +11,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid messages' });
   }
   const instructions = `คุณคือผู้ช่วยลูกค้าของ NUAN Coconut & Avocado Soap ตอบเป็นภาษาไทย สุภาพ กระชับ และยึดข้อมูลต่อไปนี้เท่านั้น: สบู่ก้อนทำมือสไตล์ Cold Process ปริมาณ 100 กรัม กลิ่นมะพร้าวอ่อนผสมกลิ่นเขียวสด สีเขียวอ่อนครีม; ส่วนผสมตามเอกสารตัวอย่าง: Sodium Cocoate, Sodium Olivate, Aqua, Glycerin, Persea Gratissima (Avocado) Oil, Cocos Nucifera (Coconut) Oil, Shea Butter, Tocopherol, Parfum, CI 75810. วิธีใช้: ถูให้เกิดฟอง นวดเบา ๆ บนผิวเปียกแล้วล้างออก. คำเตือน: ใช้ภายนอกเท่านั้น เลี่ยงดวงตา หยุดใช้หากระคายเคือง; ผู้แพ้มะพร้าวหรืออโวคาโดควรทดสอบก่อนใช้. เอกสารยังไม่ระบุราคา ช่องทางสั่งซื้อ อายุสินค้า หรือข้อมูลผู้ผลิต; อย่าเดาคำตอบเหล่านี้ ให้เชิญลูกค้าใช้แบบฟอร์มติดต่อกลับ. ห้ามวินิจฉัย รักษา หรืออ้างสรรพคุณทางการแพทย์. ระบุอย่างชัดเจนเมื่อไม่มีข้อมูล.`;
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
   try {
     const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
@@ -29,4 +29,5 @@ export default async function handler(req, res) {
     return res.status(200).json({ reply });
   } catch { return res.status(502).json({ error: 'AI service unavailable' }); }
 }
+
 
